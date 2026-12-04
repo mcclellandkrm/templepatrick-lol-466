@@ -1,0 +1,34 @@
+{
+  "editing": "Details for this lodge. The new Events, Gallery, Contact and Members pages read this file. The header, footer and older pages still have their own copy of the name and address.",
+  "name": "Templepatrick Loyal Orange Lodge No. 466",
+  "shortName": "Templepatrick L.O.L. No. 466",
+  "number": "466",
+  "county": "County Antrim",
+  "siteUrl": "https://templepatrick-lol-466.netlify.app",
+  "hall": {
+    "name": "Templepatrick War Memorial Hall",
+    "formalName": "Templepatrick War Memorial Orange Hall",
+    "addressLines": [
+      "Antrim Road, Templepatrick",
+      "Ballyclare, Co. Antrim, BT39 0AP"
+    ]
+  },
+  "email": "info@templepatricklol466.org",
+  "phone": null,
+  "meeting": {
+    "summary": "Regular lodge meetings are on the first Tuesday of every month.",
+    "location": "Templepatrick War Memorial Hall, Antrim Road, Templepatrick, Ballyclare, Co. Antrim, BT39 0AP"
+  },
+  "membersArea": {
+    "eyebrow": "Members",
+    "title": "Members area coming soon",
+    "lede": "A private members' area is not available on this website yet.",
+    "body": "Meeting papers and internal notices are not published on the public site. Please do not type a password or a certificate number into this page.",
+    "contact": "For lodge business, contact the secretary at the War Memorial Hall, or send a message from the contact page."
+  },
+  "contactPage": {
+    "eyebrow": "Contact",
+    "title": "Contact the lodge",
+    "lede": "Write to the lodge about hall hire, fundraising, or a general enquiry."
+  }
+}

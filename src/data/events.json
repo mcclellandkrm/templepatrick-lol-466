@@ -1,0 +1,49 @@
+{
+  "editing": "Public diary for this lodge. Add an object to events for each date that should appear on the Events page and in the calendar download. recurrence may be monthly-first-tuesday, yearly, or null for a one-off. Times are Europe/Belfast, with no Z suffix. Leave end null when no finish time has been published. Do not put members-only notices in this file.",
+  "calendarName": "Templepatrick L.O.L. No. 466",
+  "calendarFileName": "templepatrick-lol-466-events.ics",
+  "timezone": "Europe/Belfast",
+  "page": {
+    "eyebrow": "Diary",
+    "title": "Events",
+    "lede": "Dates the lodge has already published: the monthly meeting, and public occasions such as the Christmas dinner."
+  },
+  "events": [
+    {
+      "id": "regular-lodge-meeting",
+      "title": "Regular lodge meeting",
+      "summary": "Templepatrick L.O.L. No. 466 meets on the first Tuesday of every month at the War Memorial Hall. A start time is not published on the public site.",
+      "location": "Templepatrick War Memorial Hall, Antrim Road, Templepatrick, Ballyclare, Co. Antrim, BT39 0AP",
+      "recurrence": "monthly-first-tuesday",
+      "allDay": true,
+      "start": "2026-01-06",
+      "end": null,
+      "link": null,
+      "linkLabel": null
+    },
+    {
+      "id": "christmas-dinner-2026",
+      "title": "Christmas Dinner",
+      "summary": "Dinner at 7:30pm at Templepatrick War Memorial Orange Hall: three courses, tea and coffee, live music, a ballot and Christmas bingo. £25 per adult. Children free.",
+      "location": "Templepatrick War Memorial Orange Hall, Antrim Road, Templepatrick, Ballyclare, Co. Antrim, BT39 0AP",
+      "recurrence": null,
+      "allDay": false,
+      "start": "2026-12-05T19:30:00",
+      "end": null,
+      "link": "/christmas-dinner/",
+      "linkLabel": "Christmas Dinner page"
+    },
+    {
+      "id": "the-twelfth",
+      "title": "The Twelfth of July",
+      "summary": "Templepatrick L.O.L. No. 466 marks the Twelfth of July. The website does not publish an assembly time or a parade route.",
+      "location": "",
+      "recurrence": "yearly",
+      "allDay": true,
+      "start": "2026-07-12",
+      "end": null,
+      "link": null,
+      "linkLabel": null
+    }
+  ]
+}

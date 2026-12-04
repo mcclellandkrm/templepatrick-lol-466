@@ -1,0 +1,83 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ContactForm from '../components/ContactForm.astro';
+import lodge from '../data/lodge.json';
+
+const address = lodge.hall.addressLines.join(', ');
+---
+
+<Layout
+  title={`Contact | ${lodge.shortName}`}
+  description={`Contact ${lodge.shortName} at ${lodge.hall.name}.`}
+  currentPath="/contact"
+>
+  <section class="bg-[#141417] text-white py-16 border-b border-[#C85A17]/30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4 text-center md:text-left">
+      <div class="inline-block px-3 py-1 bg-[#C85A17]/20 border border-[#C85A17]/40 text-[#C85A17] text-xs font-semibold uppercase tracking-widest rounded">
+        {lodge.contactPage.eyebrow}
+      </div>
+      <h1 class="font-serif text-4xl sm:text-5xl font-bold tracking-tight text-white">
+        {lodge.contactPage.title}
+      </h1>
+      <p class="text-base md:text-lg text-gray-300 max-w-3xl font-light">
+        {lodge.contactPage.lede}
+      </p>
+    </div>
+  </section>
+
+  <section class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+      <div class="lg:col-span-5 bg-white border border-[#E4E4E8] rounded-lg p-6 md:p-8 shadow-sm space-y-6">
+        <h2 class="font-serif text-2xl font-bold text-[#1A1A1E]">Hall and lodge</h2>
+
+        <div class="flex items-start gap-3 text-sm text-[#1A1A1E]">
+          <svg class="w-4 h-4 text-[#C85A17] shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+          </svg>
+          <p>
+            <strong>{lodge.hall.name}</strong><br />
+            {lodge.hall.addressLines.map((line) => (
+              <span>{line}<br /></span>
+            ))}
+          </p>
+        </div>
+
+        <div class="flex items-start gap-3 text-sm text-[#1A1A1E]">
+          <svg class="w-4 h-4 text-[#C85A17] shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+          </svg>
+          <p>
+            <a class="text-[#C85A17] hover:text-[#A64710] font-semibold" href={`mailto:${lodge.email}`}>{lodge.email}</a>
+          </p>
+        </div>
+
+        <div class="flex items-start gap-3 text-sm text-[#1A1A1E]">
+          <svg class="w-4 h-4 text-[#C85A17] shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+          </svg>
+          <p>
+            <strong>Telephone</strong>
+            <span class="block text-[#5A5A62]">No telephone number is published on this site. Please use the form or the email address above.</span>
+          </p>
+        </div>
+
+        <p class="text-sm text-[#5A5A62] border-t border-[#E4E4E8] pt-4">
+          {lodge.meeting.summary}
+        </p>
+
+        <a href="/hall-hire#booking-section" class="inline-flex text-xs font-bold uppercase tracking-wider text-[#C85A17] hover:text-[#A64710]">
+          Hall hire enquiry →
+        </a>
+      </div>
+
+      <div class="lg:col-span-7">
+        <ContactForm />
+      </div>
+    </div>
+
+    <p class="text-xs text-[#5A5A62]">
+      Postal address: {address}.
+    </p>
+  </section>
+</Layout>

@@ -1,0 +1,141 @@
+---
+---
+
+<div class="bg-white border border-[#E4E4E8] rounded-lg p-6 md:p-10 shadow-sm" id="enquiry-section">
+  <div class="mb-8">
+    <div class="inline-block text-xs uppercase tracking-widest text-[#C85A17] font-semibold mb-2">
+      Enquiry
+    </div>
+    <h2 class="font-serif text-2xl md:text-3xl font-bold text-[#1A1A1E]">
+      Send a message
+    </h2>
+    <p class="text-sm text-[#5A5A62] mt-1">
+      For a hall booking, you can use this form or the longer enquiry on the hall hire page.
+    </p>
+  </div>
+
+  <form
+    id="contact-enquiry-form"
+    name="contact-enquiry"
+    method="POST"
+    action="/contact/thanks"
+    data-netlify="true"
+    netlify-honeypot="bot-field"
+    class="space-y-6"
+  >
+    <input type="hidden" name="form-name" value="contact-enquiry" />
+    <p class="hp" aria-hidden="true">
+      <label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off" /></label>
+    </p>
+
+    <div id="contact-form-alert" class="hidden p-4 rounded-md text-sm font-medium" aria-live="polite"></div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div>
+        <label for="contact-name" class="block text-xs font-semibold uppercase tracking-wider text-[#1A1A1E] mb-2">
+          Full name <span class="text-[#C85A17]">*</span>
+        </label>
+        <input
+          type="text"
+          id="contact-name"
+          name="full-name"
+          required
+          autocomplete="name"
+          placeholder="Your name"
+          class="w-full px-4 py-3 rounded border border-[#E4E4E8] bg-[#F9F9FB] text-sm text-[#1A1A1E] focus:outline-none focus:border-[#C85A17] focus:ring-1 focus:ring-[#C85A17] transition-all"
+        />
+      </div>
+      <div>
+        <label for="contact-email" class="block text-xs font-semibold uppercase tracking-wider text-[#1A1A1E] mb-2">
+          Email address <span class="text-[#C85A17]">*</span>
+        </label>
+        <input
+          type="email"
+          id="contact-email"
+          name="email"
+          required
+          autocomplete="email"
+          placeholder="Your email address"
+          class="w-full px-4 py-3 rounded border border-[#E4E4E8] bg-[#F9F9FB] text-sm text-[#1A1A1E] focus:outline-none focus:border-[#C85A17] focus:ring-1 focus:ring-[#C85A17] transition-all"
+        />
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div>
+        <label for="contact-telephone" class="block text-xs font-semibold uppercase tracking-wider text-[#1A1A1E] mb-2">
+          Telephone <span class="text-[#5A5A62] font-normal normal-case tracking-normal">(optional)</span>
+        </label>
+        <input
+          type="tel"
+          id="contact-telephone"
+          name="telephone"
+          autocomplete="tel"
+          placeholder="Your telephone number"
+          class="w-full px-4 py-3 rounded border border-[#E4E4E8] bg-[#F9F9FB] text-sm text-[#1A1A1E] focus:outline-none focus:border-[#C85A17] focus:ring-1 focus:ring-[#C85A17] transition-all"
+        />
+      </div>
+      <div>
+        <label for="contact-topic" class="block text-xs font-semibold uppercase tracking-wider text-[#1A1A1E] mb-2">
+          Subject <span class="text-[#C85A17]">*</span>
+        </label>
+        <select
+          id="contact-topic"
+          name="topic"
+          required
+          class="w-full px-4 py-3 rounded border border-[#E4E4E8] bg-[#F9F9FB] text-sm text-[#1A1A1E] focus:outline-none focus:border-[#C85A17] focus:ring-1 focus:ring-[#C85A17] transition-all"
+        >
+          <option value="">Choose a subject...</option>
+          <option value="general">General enquiry</option>
+          <option value="hall-hire">Hall hire</option>
+          <option value="fundraising">Fundraising</option>
+          <option value="membership">Membership</option>
+          <option value="other">Something else</option>
+        </select>
+      </div>
+    </div>
+
+    <div>
+      <label for="contact-message" class="block text-xs font-semibold uppercase tracking-wider text-[#1A1A1E] mb-2">
+        Message <span class="text-[#C85A17]">*</span>
+      </label>
+      <textarea
+        id="contact-message"
+        name="message"
+        rows="5"
+        required
+        placeholder="How can the lodge help?"
+        class="w-full px-4 py-3 rounded border border-[#E4E4E8] bg-[#F9F9FB] text-sm text-[#1A1A1E] focus:outline-none focus:border-[#C85A17] focus:ring-1 focus:ring-[#C85A17] transition-all"
+      ></textarea>
+    </div>
+
+    <button
+      type="submit"
+      class="w-full md:w-auto px-8 py-3.5 bg-[#C85A17] hover:bg-[#A64710] disabled:opacity-60 text-white font-semibold uppercase tracking-wider text-xs rounded transition-all shadow-sm"
+    >
+      Send message
+    </button>
+  </form>
+</div>
+
+<style>
+  .hp {
+    position: absolute;
+    left: -9999px;
+    height: 0;
+    overflow: hidden;
+  }
+</style>
+
+<script>
+  import { bindNetlifyForm } from '../scripts/netlifyForm';
+
+  const form = document.getElementById('contact-enquiry-form') as HTMLFormElement | null;
+  const alertBox = document.getElementById('contact-form-alert');
+  if (form && alertBox) {
+    bindNetlifyForm(form, alertBox, {
+      success: 'Message received. Someone from the lodge will reply using the details you sent.',
+      error: 'The message could not be sent. Please try again in a moment.',
+    });
+  }
+</script>

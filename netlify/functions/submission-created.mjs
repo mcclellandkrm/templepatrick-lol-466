@@ -20,6 +20,7 @@ export const handler = async (event) => {
   }
 
   // Only the Christmas Dinner form goes to this sheet.
+  // Hall hire and contact enquiries stay in the Netlify Forms inbox.
   if (!payload || payload.form_name !== 'christmas-dinner-2026') {
     return { statusCode: 200, body: 'ignored' };
   }
