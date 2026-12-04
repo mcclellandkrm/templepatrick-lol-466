@@ -1,0 +1,84 @@
+---
+import Layout from '../layouts/Layout.astro';
+import lodge from '../data/lodge.json';
+import { calendarFileName, eventsPage, upcomingEvents } from '../lib/events';
+
+const events = upcomingEvents();
+---
+
+<Layout
+  title={`Events | ${lodge.shortName}`}
+  description={`Forthcoming dates for ${lodge.shortName}, including the monthly meeting and public occasions.`}
+  currentPath="/events"
+>
+  <section class="bg-[#141417] text-white py-16 border-b border-[#C85A17]/30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4 text-center md:text-left">
+      <div class="inline-block px-3 py-1 bg-[#C85A17]/20 border border-[#C85A17]/40 text-[#C85A17] text-xs font-semibold uppercase tracking-widest rounded">
+        {eventsPage.eyebrow}
+      </div>
+      <h1 class="font-serif text-4xl sm:text-5xl font-bold tracking-tight text-white">
+        {eventsPage.title}
+      </h1>
+      <p class="text-base md:text-lg text-gray-300 max-w-3xl font-light">
+        {eventsPage.lede}
+      </p>
+    </div>
+  </section>
+
+  <section class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+      <p class="text-sm text-[#5A5A62] max-w-2xl">
+        {lodge.meeting.summary} Times are shown only where the lodge has published them.
+      </p>
+      <a
+        href="/events.ics"
+        download={calendarFileName}
+        class="inline-flex items-center justify-center gap-2 px-4 py-3 text-xs font-semibold uppercase tracking-wider text-white bg-[#C85A17] hover:bg-[#A64710] rounded transition-all shadow-sm shrink-0"
+      >
+        Download calendar (.ics)
+      </a>
+    </div>
+
+    {events.length === 0 ? (
+      <div class="bg-white border border-[#E4E4E8] rounded-lg p-8 text-sm text-[#5A5A62]">
+        No forthcoming dates are listed yet.
+      </div>
+    ) : (
+      <div class="grid grid-cols-1 gap-6">
+        {events.map((event) => (
+          <article class="bg-white border border-[#E4E4E8] rounded-lg p-6 md:p-8 shadow-sm space-y-3">
+            <div class="flex flex-wrap items-center gap-2">
+              {event.recurrence && (
+                <span class="inline-block px-3 py-1 bg-[#FDF6F0] text-[#C85A17] border border-[#C85A17]/30 text-[10px] font-bold uppercase tracking-wider rounded">
+                  {event.recurrence === 'monthly-first-tuesday' ? 'Monthly' : 'Annual'}
+                </span>
+              )}
+            </div>
+            <h2 class="font-serif text-2xl md:text-3xl font-bold text-[#1A1A1E]">
+              {event.title}
+            </h2>
+            <p class="text-sm font-semibold text-[#C85A17]">
+              {event.whenLabel}
+            </p>
+            <p class="text-sm text-[#5A5A62] leading-relaxed max-w-3xl">
+              {event.summary}
+            </p>
+            {event.location && (
+              <p class="text-xs text-[#1A1A1E]">
+                {event.location}
+              </p>
+            )}
+            {event.link && event.linkLabel && (
+              <a href={event.link} class="inline-flex items-center text-xs font-bold uppercase tracking-wider text-[#C85A17] hover:text-[#A64710] gap-1.5">
+                {event.linkLabel}
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+                </svg>
+              </a>
+            )}
+          </article>
+        ))}
+      </div>
+    )}
+  </section>
+</Layout>

@@ -7,16 +7,18 @@ interface Props {
   title?: string;
   description?: string;
   currentPath?: string;
+  noIndex?: boolean;
 }
 
 const {
   title = "Templepatrick L.O.L. No. 466 | Heritage, Remembrance & Community",
   description = "Official website of Templepatrick Loyal Orange Lodge No. 466. Discover our local history, War Memorial Orange Hall, Roll of Honour, and community events.",
-  currentPath = ""
+  currentPath = "",
+  noIndex = false
 } = Astro.props;
 ---
 
-<!usr/bin/env html>
+<!DOCTYPE html>
 <html lang="en" class="h-full scroll-smooth">
 <head>
   <meta charset="UTF-8" />
@@ -27,6 +29,7 @@ const {
   <!-- SEO Meta Tags -->
   <title>{title}</title>
   <meta name="description" content={description} />
+  {noIndex && <meta name="robots" content="noindex" />}
   <meta property="og:title" content={title} />
   <meta property="og:description" content={description} />
   <meta property="og:type" content="website" />

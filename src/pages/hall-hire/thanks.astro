@@ -1,0 +1,23 @@
+---
+import Layout from '../../layouts/Layout.astro';
+---
+
+<Layout
+  title="Enquiry received | Templepatrick War Memorial Hall"
+  description="Your hall hire enquiry has been received."
+  currentPath="/hall-hire"
+  noIndex={true}
+>
+  <section class="py-20 max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="bg-white border border-[#E4E4E8] rounded-lg p-8 md:p-12 shadow-sm space-y-4">
+      <p class="text-xs uppercase tracking-widest text-[#C85A17] font-semibold">Hall hire</p>
+      <h1 class="font-serif text-3xl md:text-4xl font-bold text-[#1A1A1E]">Enquiry received</h1>
+      <p class="text-sm text-[#5A5A62] leading-relaxed">
+        Thank you. If you have just sent a hall enquiry, the convenor has it and will reply using the details you gave.
+      </p>
+      <a href="/hall-hire" class="inline-flex text-xs font-bold uppercase tracking-wider text-[#C85A17] hover:text-[#A64710]">
+        Back to hall hire
+      </a>
+    </div>
+  </section>
+</Layout>

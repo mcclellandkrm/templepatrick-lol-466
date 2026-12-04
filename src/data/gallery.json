@@ -1,0 +1,164 @@
+{
+  "editing": "Photographs for the public Gallery page. Add an object to images with src, alt and caption. Do not add photographs of children, and do not name people. Images listed under notOnThisPage stay in the repository but are not shown on the Gallery page.",
+  "page": {
+    "eyebrow": "Photographic archive",
+    "title": "Gallery",
+    "lede": "Photographs already held for the lodge. Each caption follows what is visible in the picture."
+  },
+  "images": [
+    {
+      "src": "/images/memorial_hall.jpg",
+      "alt": "Grey rendered hall with a curved gable, Union and Orange flags, and a black bench by the gate",
+      "caption": "Templepatrick War Memorial Hall. The bench by the gate is marked Northern Ireland Centennial 1921–2021.",
+      "group": "The hall"
+    },
+    {
+      "src": "/images/hall.jpg",
+      "alt": "Diamond-shaped stone on the hall naming Templepatrick War Memorial Orange Hall, erected 1923",
+      "caption": "Stone on the hall. It names Templepatrick War Memorial Orange Hall, erected 1923, in memory of the dead of 1914–1918.",
+      "group": "The hall"
+    },
+    {
+      "src": "/images/Templepatrick_banner_02.jpg",
+      "alt": "Eight men in orange collarettes standing with the Templepatrick LOL 466 banner on a beach",
+      "caption": "Templepatrick L.O.L. 466 banner, lettered Sixmilewater District No. 10, with the dates 1825–2023.",
+      "group": "Lodge banner"
+    },
+    {
+      "src": "/images/Templepatrick_LOL.jpg",
+      "alt": "Four men in orange collarettes standing in the lodge room in front of the master's chair",
+      "caption": "Brethren in the Templepatrick lodge room. The chair behind them is lettered Templepatrick Loyal Orange Lodge No. 466.",
+      "group": "Lodge room"
+    },
+    {
+      "src": "/images/parade_day.jpg",
+      "alt": "Two men in orange LOL collarettes, one marked 466, at the front of a parade",
+      "caption": "Members of L.O.L. 466 on parade.",
+      "group": "Parade"
+    },
+    {
+      "src": "/images/drum.jpg",
+      "alt": "Painted bass drum lettered The Pride of Co. Antrim, with a portrait on the shell",
+      "caption": "Bass drum lettered The Pride of Co. Antrim.",
+      "group": "Music"
+    },
+    {
+      "src": "/images/mojor_sinclair_memorial_pipe_band.jpg",
+      "alt": "Slate plaque from Templepatrick LOL 466 to the Major Sinclair Memorial Pipe Band, dated 13th July 2026",
+      "caption": "Plaque to the Major Sinclair Memorial Pipe Band from Templepatrick L.O.L. 466, dated 13 July 2026.",
+      "group": "Presentations"
+    },
+    {
+      "src": "/images/memorial_02.jpg",
+      "alt": "A man in an orange collarette and a piper holding a small tartan plaque outside a hall",
+      "caption": "A presentation outside the hall, with the Major Sinclair tartan plaque.",
+      "group": "Presentations"
+    },
+    {
+      "src": "/images/carrickfergus_Temperance_LOL_1537.jpg",
+      "alt": "Slate presented by Templepatrick LOL 466 to Carrickfergus Temperance LOL 1537, dated Saturday 13th June 2026",
+      "caption": "Slate from Templepatrick L.O.L. 466 to the officers and brethren of Carrickfergus Temperance L.O.L. 1537, dated 13 June 2026.",
+      "group": "Presentations"
+    },
+    {
+      "src": "/images/carrickfergus_Temperance_LOL_1537_02.jpg",
+      "alt": "Two men in orange collarettes shaking hands while holding a slate, in front of a Carrickfergus Temperance LOL 1537 banner",
+      "caption": "Presentation to Carrickfergus Temperance L.O.L. 1537. One collarette is marked 466.",
+      "group": "Presentations"
+    },
+    {
+      "src": "/images/rememberance_01_.jpg",
+      "alt": "Stone war memorial obelisk with rows of poppy wreaths and a Union flag",
+      "caption": "Remembrance wreaths at the war memorial.",
+      "group": "Remembrance"
+    },
+    {
+      "src": "/images/rememberance_02.jpg",
+      "alt": "A flute band in orange uniforms and two men in collarettes bowing beside poppy wreaths",
+      "caption": "Remembrance parade, with a band and lodge officers at the wreath rail.",
+      "group": "Remembrance"
+    },
+    {
+      "src": "/images/twelfth_notice.jpg",
+      "alt": "Illustrated poster of Templepatrick War Memorial Orange Hall wishing everyone a safe and enjoyable Twelfth",
+      "caption": "Twelfth greeting from Templepatrick L.O.L. 466 and the War Memorial Orange Hall.",
+      "group": "The Twelfth"
+    },
+    {
+      "src": "/images/parkgate_sign.jpg",
+      "alt": "Blue Antrim and Newtownabbey welcome sign for Parkgate, with an orange and purple collarette hung on it",
+      "caption": "Welcome to Parkgate sign, with an Orange collarette.",
+      "group": "District"
+    },
+    {
+      "src": "/images/ballyclare_LOL_957_01.jpg",
+      "alt": "Blue and orange banner of Young's Temperance True Blues LOL 957, Sixmilewater District No. 10, showing a rider on a white horse",
+      "caption": "Banner of Ballyclare Young's Temperance True Blues L.O.L. 957, Sixmilewater District No. 10. This is not the Templepatrick banner.",
+      "group": "Neighbouring lodges"
+    },
+    {
+      "src": "/images/ballyclare_arch.jpg",
+      "alt": "A decorated Orange arch spanning a shopping street, with flags and a cherry picker beside it",
+      "caption": "An Orange arch across a street in Ballyclare.",
+      "group": "Neighbouring lodges"
+    }
+  ],
+  "notOnThisPage": [
+    {
+      "src": "/images/Macmillan_cancer)support.jpg",
+      "reason": "A child is in the photograph. It remains on the existing home and hall-hire pages and is not repeated in the gallery."
+    },
+    {
+      "src": "/images/Templepatrick_banner_1.jpg",
+      "reason": "A child is visible behind the banner. The picture remains on the existing home and history pages."
+    },
+    {
+      "src": "/images/arch.jpg",
+      "reason": "A child is at the edge of the crowd. The arch is also lettered Enniskillen, not Templepatrick. It remains on the existing home and history pages."
+    },
+    {
+      "src": "/images/memorial.jpg",
+      "reason": "A child is being carried in the background."
+    },
+    {
+      "src": "/images/memorial_photo.jpg",
+      "reason": "Children stand in the front row. The picture remains on the existing Roll of Honour page."
+    },
+    {
+      "src": "/images/carrickfergus.jpg",
+      "reason": "Children walk in front of the banner with their faces visible."
+    },
+    {
+      "src": "/images/ballyclare_LOL_957_02.jpg",
+      "reason": "A child is in the corner of the photograph."
+    },
+    {
+      "src": "/images/ballyclare_arch_02.jpg",
+      "reason": "A child's head is in the frame."
+    },
+    {
+      "src": "/images/hall_hero.png",
+      "reason": "Looks generated. The building and the memorial lettering do not match the real hall photographs."
+    },
+    {
+      "src": "/images/hall_interior.png",
+      "reason": "Looks generated. It does not match the lodge room shown in the photographs."
+    },
+    {
+      "src": "/images/castle_upton.png",
+      "reason": "Looks generated and is not used as a photograph of Castle Upton."
+    },
+    {
+      "src": "/images/spade_mill.png",
+      "reason": "Looks generated and is not used as a photograph of Patterson's Spade Mill."
+    },
+    {
+      "src": "/images/remembrance.png",
+      "reason": "Looks generated. The names on the plaque are garbled and are not the lodge Roll of Honour."
+    },
+    {
+      "src": "/images/massereene_01.jpg",
+      "reason": "A screenshot of a written article, not a lodge photograph."
+    }
+  ]
+}

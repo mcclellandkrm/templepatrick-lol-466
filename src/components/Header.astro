@@ -9,8 +9,11 @@ const navItems = [
   { name: "Home", href: "/" },
   { name: "History & Heritage", href: "/history" },
   { name: "Roll of Honour", href: "/roll-of-honour" },
+  { name: "Events", href: "/events" },
+  { name: "Gallery", href: "/gallery" },
   { name: "Hall Hire", href: "/hall-hire" },
-  { name: "Members Portal", href: "/members" },
+  { name: "Contact", href: "/contact" },
+  { name: "Members", href: "/members" },
 ];
 ---
 
@@ -50,13 +53,13 @@ const navItems = [
       </a>
 
       <!-- Desktop Navigation -->
-      <nav class="hidden lg:flex items-center space-x-1 border-l border-[#E4E4E8] pl-6 py-1">
+      <nav class="hidden xl:flex items-center space-x-0.5 border-l border-[#E4E4E8] pl-4 py-1">
         {navItems.map((item) => {
           const isActive = currentPath === item.href || (item.href !== "/" && currentPath.startsWith(item.href));
           return (
             <a
               href={item.href}
-              class={`px-4 py-2 text-sm font-medium transition-all relative rounded-md ${
+              class={`px-2.5 py-2 text-sm font-medium whitespace-nowrap transition-all relative rounded-md ${
                 isActive
                   ? 'text-[#C85A17] font-semibold bg-[#FDF6F0]'
                   : 'text-[#1A1A1E] hover:text-[#C85A17] hover:bg-[#F0F0F4]'
@@ -64,14 +67,14 @@ const navItems = [
             >
               {item.name}
               {isActive && (
-                <span class="absolute bottom-0 left-4 right-4 h-0.5 bg-[#C85A17] rounded-full"></span>
+                <span class="absolute bottom-0 left-2.5 right-2.5 h-0.5 bg-[#C85A17] rounded-full"></span>
               )}
             </a>
           );
         })}
         <a
           href="/hall-hire#booking-section"
-          class="ml-4 px-4 py-2 text-xs font-semibold uppercase tracking-wider text-white bg-[#C85A17] hover:bg-[#A64710] rounded transition-all shadow-sm flex items-center gap-1.5"
+          class="ml-2 px-3 py-2 text-xs font-semibold uppercase tracking-wider whitespace-nowrap text-white bg-[#C85A17] hover:bg-[#A64710] rounded transition-all shadow-sm flex items-center gap-1.5"
         >
           <span>Book Hall</span>
           <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -81,12 +84,14 @@ const navItems = [
       </nav>
 
       <!-- Mobile Menu Button -->
-      <div class="lg:hidden flex items-center">
+      <div class="xl:hidden flex items-center">
         <button
           id="mobile-menu-btn"
           type="button"
           class="p-2.5 text-[#1A1A1E] hover:text-[#C85A17] hover:bg-[#F0F0F4] rounded-md transition-colors"
           aria-label="Toggle menu"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
         >
           <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
@@ -100,7 +105,7 @@ const navItems = [
   </div>
 
   <!-- Mobile Dropdown Menu -->
-  <div id="mobile-menu" class="hidden lg:hidden bg-[#F9F9FB] border-b border-[#E4E4E8] px-4 pt-2 pb-6 space-y-2 shadow-lg">
+  <div id="mobile-menu" class="hidden xl:hidden bg-[#F9F9FB] border-b border-[#E4E4E8] px-4 pt-2 pb-6 space-y-2 shadow-lg max-h-[calc(100dvh-11rem)] overflow-y-auto">
     {navItems.map((item) => {
       const isActive = currentPath === item.href || (item.href !== "/" && currentPath.startsWith(item.href));
       return (
@@ -134,17 +139,19 @@ const navItems = [
   const closeIcon = document.getElementById('menu-icon-close');
 
   if (btn && menu) {
+    const setOpen = (open: boolean) => {
+      menu.classList.toggle('hidden', !open);
+      openIcon?.classList.toggle('hidden', open);
+      closeIcon?.classList.toggle('hidden', !open);
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    };
+
     btn.addEventListener('click', () => {
-      const isHidden = menu.classList.contains('hidden');
-      if (isHidden) {
-        menu.classList.remove('hidden');
-        openIcon?.classList.add('hidden');
-        closeIcon?.classList.remove('hidden');
-      } else {
-        menu.classList.add('hidden');
-        openIcon?.classList.remove('hidden');
-        closeIcon?.classList.add('hidden');
-      }
+      setOpen(menu.classList.contains('hidden'));
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') setOpen(false);
     });
   }
 </script>

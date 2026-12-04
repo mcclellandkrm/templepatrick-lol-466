@@ -10,13 +10,25 @@
       Inquire About Hall Hire
     </h3>
     <p class="text-sm text-[#5A5A62] mt-1">
-      Complete the details below and our Hall Convenor will get back to you within 24 hours.
+      Complete the details below and the hall convenor will reply using the details you send.
     </p>
   </div>
 
-  <form id="hall-booking-form" class="space-y-6">
-    <!-- Form Status Message -->
-    <div id="form-alert" class="hidden p-4 rounded-md text-sm font-medium"></div>
+  <form
+    id="hall-booking-form"
+    name="hall-hire-enquiry"
+    method="POST"
+    action="/hall-hire/thanks"
+    data-netlify="true"
+    netlify-honeypot="bot-field"
+    class="space-y-6"
+  >
+    <input type="hidden" name="form-name" value="hall-hire-enquiry" />
+    <p class="hp" aria-hidden="true">
+      <label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off" /></label>
+    </p>
+
+    <div id="form-alert" class="hidden p-4 rounded-md text-sm font-medium" aria-live="polite"></div>
 
     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
       <!-- Full Name -->
@@ -27,9 +39,10 @@
         <input
           type="text"
           id="fullName"
-          name="fullName"
+          name="full-name"
+          autocomplete="name"
           required
-          placeholder="e.g. John Campbell"
+          placeholder="Your name"
           class="w-full px-4 py-3 rounded border border-[#E4E4E8] bg-[#F9F9FB] text-sm text-[#1A1A1E] focus:outline-none focus:border-[#C85A17] focus:ring-1 focus:ring-[#C85A17] transition-all"
         />
       </div>
@@ -43,8 +56,9 @@
           type="email"
           id="email"
           name="email"
+          autocomplete="email"
           required
-          placeholder="john@example.com"
+          placeholder="Your email address"
           class="w-full px-4 py-3 rounded border border-[#E4E4E8] bg-[#F9F9FB] text-sm text-[#1A1A1E] focus:outline-none focus:border-[#C85A17] focus:ring-1 focus:ring-[#C85A17] transition-all"
         />
       </div>
@@ -59,9 +73,10 @@
         <input
           type="tel"
           id="phone"
-          name="phone"
+          name="telephone"
+          autocomplete="tel"
           required
-          placeholder="07700 900000"
+          placeholder="Your telephone number"
           class="w-full px-4 py-3 rounded border border-[#E4E4E8] bg-[#F9F9FB] text-sm text-[#1A1A1E] focus:outline-none focus:border-[#C85A17] focus:ring-1 focus:ring-[#C85A17] transition-all"
         />
       </div>
@@ -73,7 +88,7 @@
         </label>
         <select
           id="eventType"
-          name="eventType"
+          name="event-type"
           required
           class="w-full px-4 py-3 rounded border border-[#E4E4E8] bg-[#F9F9FB] text-sm text-[#1A1A1E] focus:outline-none focus:border-[#C85A17] focus:ring-1 focus:ring-[#C85A17] transition-all"
         >
@@ -94,7 +109,7 @@
         <input
           type="date"
           id="eventDate"
-          name="eventDate"
+          name="preferred-date"
           required
           class="w-full px-4 py-3 rounded border border-[#E4E4E8] bg-[#F9F9FB] text-sm text-[#1A1A1E] focus:outline-none focus:border-[#C85A17] focus:ring-1 focus:ring-[#C85A17] transition-all"
         />
@@ -112,7 +127,7 @@
       <input
         type="range"
         id="attendees"
-        name="attendees"
+        name="estimated-attendees"
         min="10"
         max="220"
         value="50"
@@ -144,7 +159,7 @@
     <div class="pt-2">
       <button
         type="submit"
-        class="w-full md:w-auto px-8 py-3.5 bg-[#C85A17] hover:bg-[#A64710] text-white font-semibold uppercase tracking-wider text-xs rounded transition-all shadow-sm flex items-center justify-center gap-2"
+        class="w-full md:w-auto px-8 py-3.5 bg-[#C85A17] hover:bg-[#A64710] disabled:opacity-60 text-white font-semibold uppercase tracking-wider text-xs rounded transition-all shadow-sm flex items-center justify-center gap-2"
       >
         <span>Submit Booking Inquiry</span>
         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -155,37 +170,40 @@
   </form>
 </div>
 
+<style>
+  .hp {
+    position: absolute;
+    left: -9999px;
+    height: 0;
+    overflow: hidden;
+  }
+</style>
+
 <script>
+  import { bindNetlifyForm } from '../scripts/netlifyForm';
+
   const rangeInput = document.getElementById('attendees') as HTMLInputElement | null;
   const rangeVal = document.getElementById('attendee-val');
   const form = document.getElementById('hall-booking-form') as HTMLFormElement | null;
   const alertBox = document.getElementById('form-alert');
 
-  if (rangeInput && rangeVal) {
-    rangeInput.addEventListener('input', (e) => {
-      const val = (e.target as HTMLInputElement).value;
-      rangeVal.textContent = `${val} guests`;
-    });
+  const showGuests = () => {
+    if (rangeInput && rangeVal) rangeVal.textContent = `${rangeInput.value} guests`;
+  };
+
+  if (rangeInput) {
+    rangeInput.addEventListener('input', showGuests);
   }
 
   if (form && alertBox) {
-    form.addEventListener('submit', (e) => {
-      e.preventDefault();
-      
-      // Simulate submission success
-      alertBox.className = 'p-4 rounded-md text-sm font-medium bg-[#FDF6F0] text-[#C85A17] border border-[#C85A17]/30 mb-6';
-      alertBox.innerHTML = `
-        <div class="flex items-center gap-2">
-          <svg class="w-5 h-5 text-[#C85A17]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
-          </svg>
-          <strong>Inquiry Received!</strong>
-        </div>
-        <p class="mt-1 text-xs text-[#1A1A1E]">Thank you for reaching out to Templepatrick War Memorial Hall. Our convenor will contact you shortly.</p>
-      `;
-      alertBox.classList.remove('hidden');
-      form.reset();
-      if (rangeVal) rangeVal.textContent = '50 guests';
-    });
+    bindNetlifyForm(
+      form,
+      alertBox,
+      {
+        success: 'Enquiry received. The hall convenor will reply using the details you sent.',
+        error: 'The enquiry could not be sent. Please try again in a moment, or use the contact page.',
+      },
+      showGuests,
+    );
   }
 </script>
